@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { NAV_LINKS, SECONDARY_LINKS } from "@/lib/site";
+import { COMPANY_LINKS, NAV_LINKS } from "@/lib/site";
 import { ACCENT, EASE, fadeDown } from "@/lib/motion";
 
 export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
@@ -47,7 +47,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
           </Link>
         </motion.div>
 
-        <ul className="hidden items-center gap-10 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link, i) => (
             <motion.li key={link.href} variants={fadeDown} initial="hidden" animate="visible" custom={i + 1}>
               <Link
@@ -89,7 +89,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 z-50 flex flex-col bg-white px-5 pb-8 pt-5 uppercase sm:px-8 md:px-12 md:pb-12 md:pt-6"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white px-5 pb-8 pt-5 uppercase sm:px-8 md:px-12 md:pb-12 md:pt-6"
           >
             <div className="flex items-center justify-between">
               <Link href="/" aria-label="SoftDevSol home" onClick={() => setOpen(false)}>
@@ -105,7 +105,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               </button>
             </div>
 
-            <ul className="mt-16 flex flex-col gap-8">
+            <ul className="mt-12 flex flex-col gap-6 md:mt-16 md:gap-8">
               {[{ label: "Home", href: "/" }, ...NAV_LINKS].map((link, i) => (
                 <motion.li
                   key={link.href}
@@ -116,7 +116,7 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="text-3xl font-semibold uppercase tracking-widest text-black"
+                    className="text-2xl font-semibold uppercase tracking-widest text-black sm:text-3xl"
                     style={pathname === link.href ? { color: ACCENT } : undefined}
                   >
                     {link.label}
@@ -125,8 +125,8 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
               ))}
             </ul>
 
-            <ul className="mt-10 flex gap-6">
-              {SECONDARY_LINKS.map((link) => (
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+              {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -140,12 +140,12 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
             </ul>
 
             <Link
-              href="/contact"
+              href="/contact-us"
               onClick={() => setOpen(false)}
-              className="mt-auto flex items-center gap-1 text-xl uppercase tracking-wide"
+              className="mt-auto flex items-center gap-1 pt-10 text-lg uppercase tracking-wide sm:text-xl"
               style={{ color: ACCENT, fontWeight: 600 }}
             >
-              Work With Us
+              Book a Free Consultation
               <ArrowUpRight size={22} />
             </Link>
           </motion.div>

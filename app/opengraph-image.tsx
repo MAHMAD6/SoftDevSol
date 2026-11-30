@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "SoftDevSol | Software Development Agency";
+export const alt = "SoftDevSol | Custom Software Development Company";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,12 +37,12 @@ export default function OgImage() {
           </div>
           <div style={{ fontSize: 30, letterSpacing: 6, fontWeight: 700 }}>SOFTDEVSOL</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 120, fontWeight: 800, lineHeight: 0.9 }}>
-          <span>SOFTWARE</span>
-          <span>BUILT TO SCALE</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 800, lineHeight: 0.9 }}>
+          <span>PRACTICAL SOFTWARE.</span>
+          <span>GLOBAL DELIVERY.</span>
         </div>
         <div style={{ fontSize: 28, letterSpacing: 4, color: "#5E0ED7", fontWeight: 700 }}>
-          WEB · MOBILE · CLOUD · AI
+          CUSTOM SOFTWARE · WEB · MOBILE · AI
         </div>
       </div>
     ),

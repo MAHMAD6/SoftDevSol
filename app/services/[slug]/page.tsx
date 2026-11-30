@@ -5,8 +5,8 @@ import { Check } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import { Faq, ProcessSteps, ProjectCard, Section, SectionHeading } from "@/components/Sections";
-import { PROJECTS, SERVICE_DETAILS, SERVICES } from "@/lib/site";
+import { Eyebrow, Faq, ProcessSteps, Section, SectionHeading, WhyCards } from "@/components/Sections";
+import { FAQS, SERVICES } from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
 
 type Props = { params: { slug: string } };
@@ -26,12 +26,11 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ServicePage({ params }: Props) {
   const service = SERVICES.find((s) => s.slug === params.slug);
   if (!service) notFound();
-  const details = SERVICE_DETAILS[service.slug];
-  const related = PROJECTS.filter((p) => p.services.includes(service.title)).slice(0, 2);
   const others = SERVICES.filter((s) => s.slug !== service.slug);
   const Icon = service.icon;
   const words = service.title.split(" ");
-  const heading = words.length > 2 ? [words.slice(0, -1).join(" "), words[words.length - 1]] : words;
+  const heading = words.length > 1 ? [words.slice(0, -1).join(" "), words[words.length - 1]] : words;
+  const faqs = FAQS.filter((f) => ["Cost and timeline", "Working together"].includes(f.category)).slice(0, 4);
 
   return (
     <>
@@ -52,27 +51,24 @@ export default function ServicePage({ params }: Props) {
               >
                 <Icon size={26} />
               </span>
-              <p className="mt-8 text-lg leading-relaxed text-black/70 md:text-xl">{details.intro}</p>
+              <p className="mt-8 text-lg leading-relaxed text-black/70 md:text-xl">{service.intro}</p>
               <div className="mt-8 flex flex-wrap gap-2">
                 {service.points.map((p) => (
-                  <span
-                    key={p}
-                    className="rounded-full border border-black/15 px-4 py-2 text-xs uppercase tracking-widest"
-                  >
+                  <span key={p} className="rounded-full border border-black/15 px-4 py-2 text-xs uppercase tracking-widest">
                     {p}
                   </span>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="flex items-center gap-2 text-[10px] uppercase tracking-widest sm:text-xs md:text-sm">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ACCENT }} />
-                What You Get
-              </p>
+              <Eyebrow>What You Get</Eyebrow>
               <ul className="mt-6 border-t border-black/10">
-                {details.deliverables.map((d) => (
-                  <li key={d} className="flex items-center gap-4 border-b border-black/10 py-4 text-base uppercase tracking-wide md:text-lg">
-                    <Check size={18} style={{ color: ACCENT }} />
+                {service.deliverables.map((d) => (
+                  <li
+                    key={d}
+                    className="flex items-center gap-4 border-b border-black/10 py-4 text-base uppercase tracking-wide md:text-lg"
+                  >
+                    <Check size={18} style={{ color: ACCENT }} className="shrink-0" />
                     {d}
                   </li>
                 ))}
@@ -82,24 +78,18 @@ export default function ServicePage({ params }: Props) {
         </Section>
 
         <Section>
-          <SectionHeading eyebrow="Process" title="How we deliver" />
+          <SectionHeading eyebrow="How We Deliver" title="A simple path from idea to running software" />
           <ProcessSteps />
         </Section>
 
-        {related.length > 0 && (
-          <Section>
-            <SectionHeading eyebrow="Related Work" title={`${service.title} in action`} action={{ label: "All Work", href: "/work" }} />
-            <div className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
-              {related.map((p, i) => (
-                <ProjectCard key={p.slug} project={p} index={i} />
-              ))}
-            </div>
-          </Section>
-        )}
+        <Section>
+          <SectionHeading eyebrow="Why SoftDevSol" title="A focused team, with the process of a larger partner" />
+          <WhyCards />
+        </Section>
 
         <Section>
-          <SectionHeading eyebrow="FAQ" title="Common questions" />
-          <Faq />
+          <SectionHeading eyebrow="FAQs" title="Common questions" action={{ label: "All FAQs", href: "/faqs" }} />
+          <Faq items={faqs} />
         </Section>
 
         <Section>

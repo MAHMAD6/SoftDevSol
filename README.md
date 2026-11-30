@@ -1,20 +1,19 @@
 # SoftDevSol
 
-Marketing website for SoftDevSol, a software development agency.
+Website for SoftDevSol, a custom software development company.
 
 Built with Next.js 14 (App Router), React 18, Tailwind CSS 3, Framer Motion and lucide-react. Every page uses the same full-screen video hero design.
 
 ## Pages
 
-- `/` — video hero, services, selected work, process, testimonials, FAQ
-- `/about` — story, stats, values, process
-- `/services` and `/services/[slug]` — capabilities, engagement models, per-service detail pages
-- `/work` and `/work/[slug]` — case studies
-- `/insights` and `/insights/[slug]` — blog articles
-- `/careers` — open roles and perks
-- `/contact` — project enquiry form (posts to `/api/contact`) and FAQ
-- `/privacy`, `/terms` — legal pages
-- Also: 404 page, sitemap, robots.txt, Open Graph image, favicon
+- `/` — hero, tech marquee, services, who it is for, why SoftDevSol, process, engagement models, medical billing, first two weeks, FAQs
+- `/services` and `/services/[slug]` — six services with detail pages
+- `/medical-billing-rcm` — medical billing and revenue cycle management (early access)
+- `/industries`, `/portfolio`, `/faqs`
+- `/about-us`, `/why-choose-us`, `/our-process`, `/careers`, `/insights` (blog)
+- `/contact-us` — consultation and requirements form (posts to `/api/contact`)
+- `/privacy-policy`, `/terms`, `/cookie-policy`
+- Also: 404 page, sitemap, robots.txt, Open Graph image, favicon, redirects from old URLs
 
 ## Getting started
 
@@ -28,12 +27,12 @@ Open http://localhost:3000.
 
 ## Content
 
-- Site data (services, case studies, stats, testimonials, FAQ, jobs): `lib/site.ts`
+- Site content (services, industries, FAQs, process, roles): `lib/site.ts`
 - Blog posts: `lib/posts.ts`
 
 ## Before launch
 
-- Replace the placeholder stats, sample case studies and testimonials in `lib/site.ts` with real, approved content.
 - Set `NEXT_PUBLIC_SITE_URL` to the production domain.
 - Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` so contact enquiries are emailed. Without them the form still works but enquiries are not delivered.
-- Have the Privacy and Terms text reviewed by a legal professional.
+- Have the Privacy, Terms and Cookie policies reviewed by a legal professional.
+- Add case studies to the portfolio once clients give written permission.

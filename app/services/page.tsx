@@ -1,30 +1,21 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
-import Reveal from "@/components/Reveal";
-import { ProcessSteps, Section, SectionHeading, ServicesGrid } from "@/components/Sections";
-import { ACCENT } from "@/lib/motion";
+import {
+  EngagementCards,
+  MedicalBillingBanner,
+  ProcessSteps,
+  Section,
+  SectionHeading,
+  ServicesGrid,
+  TechMarquee,
+} from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web development, mobile apps, cloud & DevOps, UI/UX design, AI & data, and QA from SoftDevSol.",
+    "Custom software, web applications, mobile apps, APIs and integrations, AI and automation, and maintenance and support from SoftDevSol.",
 };
-
-const ENGAGEMENTS = [
-  {
-    title: "Fixed-Scope Project",
-    text: "A defined product or feature with a clear timeline and budget. Ideal for MVPs and well-scoped builds.",
-  },
-  {
-    title: "Dedicated Team",
-    text: "A cross-functional squad that works as part of your company, scaling up or down as you need.",
-  },
-  {
-    title: "Ongoing Support",
-    text: "Maintenance, monitoring and continuous improvements for software that's already live.",
-  },
-];
 
 export default function ServicesPage() {
   return (
@@ -32,35 +23,36 @@ export default function ServicesPage() {
       <main>
         <PageHeader
           eyebrow="Services"
-          words={["What We", "Build"]}
-          intro="From product strategy to cloud operations, we cover the full software lifecycle. Bring us a single challenge or the whole roadmap."
+          words={["Software", "Services"]}
+          intro="From a focused MVP to modernising core systems, we design, build and support software that fits how your business works."
         />
+        <TechMarquee />
 
         <Section>
-          <SectionHeading eyebrow="Capabilities" title="Six ways we help you ship" />
+          <SectionHeading
+            eyebrow="What We Do"
+            title="Six ways we help you ship"
+            text="Pick a single service or combine them. Every engagement is senior-led, transparent and secure by default."
+          />
           <ServicesGrid detailed />
         </Section>
 
         <Section>
-          <SectionHeading eyebrow="Engagement Models" title="Work with us the way that fits" />
-          <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
-            {ENGAGEMENTS.map((e, i) => (
-              <Reveal key={e.title} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-black/10 p-6 md:p-8">
-                  <span className="text-xs uppercase tracking-widest" style={{ color: ACCENT }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-6 text-lg uppercase tracking-wide md:text-xl">{e.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{e.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <SectionHeading eyebrow="Engagement" title="Flexible ways to work together" />
+          <EngagementCards />
         </Section>
 
         <Section>
-          <SectionHeading eyebrow="Process" title="How every project runs" />
+          <SectionHeading
+            eyebrow="How We Work"
+            title="A simple path from idea to running software"
+            action={{ label: "See Our Process", href: "/our-process" }}
+          />
           <ProcessSteps />
+        </Section>
+
+        <Section>
+          <MedicalBillingBanner />
         </Section>
       </main>
       <SiteFooter />

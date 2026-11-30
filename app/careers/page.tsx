@@ -3,16 +3,14 @@ import { ArrowUpRight, Check } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import { Section, SectionHeading } from "@/components/Sections";
-import { JOBS, PERKS } from "@/lib/site";
+import { NumberedCards, Section, SectionHeading, WhyCards } from "@/components/Sections";
+import { PERKS, ROLES, SITE } from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Join SoftDevSol. Open roles for engineers and designers who love building great software.",
+  description: "Join SoftDevSol. We're building a senior-led team of engineers, designers and billing specialists.",
 };
-
-const CAREERS_EMAIL = "careers@softdevsol.com";
 
 export default function CareersPage() {
   return (
@@ -21,38 +19,16 @@ export default function CareersPage() {
         <PageHeader
           eyebrow="Careers"
           words={["Build With", "Us"]}
-          intro="We're a small, senior team that values craft, ownership and kindness. Come do the best work of your career."
+          intro="We're a new company building a senior-led team that values craft, ownership and honest communication."
         />
 
         <Section>
-          <SectionHeading eyebrow="Open Roles" title={`${JOBS.length} positions open now`} />
-          <ul className="mt-12 border-t border-black/10 md:mt-16">
-            {JOBS.map((job, i) => (
-              <Reveal key={job.slug} delay={i * 0.05}>
-                <li>
-                  <a
-                    href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
-                    className="group grid gap-3 border-b border-black/10 py-8 md:grid-cols-[2fr_3fr_auto] md:items-center md:gap-8"
-                  >
-                    <div>
-                      <h3 className="text-lg uppercase tracking-wide md:text-2xl">{job.title}</h3>
-                      <p className="mt-2 text-xs uppercase tracking-widest text-black/50">
-                        {job.type} · {job.location}
-                      </p>
-                    </div>
-                    <p className="text-sm leading-relaxed text-black/60 md:text-base">{job.summary}</p>
-                    <span
-                      className="flex items-center gap-1 text-sm uppercase tracking-widest"
-                      style={{ color: ACCENT }}
-                    >
-                      Apply
-                      <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </a>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
+          <SectionHeading
+            eyebrow="Who We Hire"
+            title="Roles we are always interested in"
+            text="We grow the team as projects grow. If you're great at one of these, introduce yourself and we'll keep in touch."
+          />
+          <NumberedCards items={ROLES} cols={4} />
         </Section>
 
         <Section>
@@ -75,16 +51,22 @@ export default function CareersPage() {
         </Section>
 
         <Section>
+          <SectionHeading eyebrow="How We Work" title="Senior-led. Transparent. Secure by default." />
+          <WhyCards />
+        </Section>
+
+        <Section>
           <Reveal className="flex flex-col items-start gap-6 uppercase">
-            <p className="text-[10px] tracking-widest text-black/60 sm:text-xs md:text-sm">Don&apos;t see your role?</p>
+            <p className="text-[10px] tracking-widest text-black/60 sm:text-xs md:text-sm">Interested?</p>
             <a
-              href={`mailto:${CAREERS_EMAIL}`}
+              href={`mailto:${SITE.careersEmail}?subject=${encodeURIComponent("Careers at SoftDevSol")}`}
               className="group inline-flex items-end gap-2 leading-[0.95]"
               style={{ fontSize: "clamp(1.75rem, 5vw, 4rem)", color: ACCENT }}
             >
               Send Us Your CV
               <ArrowUpRight className="mb-[0.1em] h-[0.6em] w-[0.6em] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
             </a>
+            <p className="text-sm normal-case text-black/60">{SITE.careersEmail}</p>
           </Reveal>
         </Section>
       </main>

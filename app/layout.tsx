@@ -15,14 +15,14 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "SoftDevSol | Software Development Agency",
+    default: "SoftDevSol | Custom Software Development Company",
     template: "%s | SoftDevSol",
   },
   description: SITE.description,
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "SoftDevSol | Software Development Agency",
+    title: "SoftDevSol | Custom Software Development Company",
     description: SITE.description,
     url: SITE.url,
   },

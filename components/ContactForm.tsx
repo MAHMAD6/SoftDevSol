@@ -119,14 +119,14 @@ export default function ContactForm() {
       <fieldset>
         <legend className={label}>What do you need?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
-          {SERVICES.map((s) => {
-            const active = services.includes(s.title);
+          {[...SERVICES.map((s) => s.title), "Medical Billing"].map((title) => {
+            const active = services.includes(title);
             return (
               <button
-                key={s.slug}
+                key={title}
                 type="button"
                 aria-pressed={active}
-                onClick={() => toggle(s.title)}
+                onClick={() => toggle(title)}
                 className="rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-colors"
                 style={
                   active
@@ -134,7 +134,7 @@ export default function ContactForm() {
                     : { borderColor: "rgba(0,0,0,0.2)" }
                 }
               >
-                {s.title}
+                {title}
               </button>
             );
           })}

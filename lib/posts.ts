@@ -41,9 +41,9 @@ export const POSTS: Post[] = [
     body: [
       { type: "p", text: "Clients often ask which framework is best. The honest answer is that the best stack is the one your team can build, hire for and maintain for years. Performance differences rarely decide a product's success." },
       { type: "h2", text: "Optimise for the team, not the trend" },
-      { type: "p", text: "A widely used stack means more experienced developers, better documentation and fewer surprises. We default to TypeScript across front end and back end so knowledge transfers easily." },
+      { type: "p", text: "A widely used stack means more experienced developers, better documentation and fewer surprises. We favour mature, well-supported ecosystems so knowledge transfers easily." },
       { type: "h2", text: "Our usual defaults" },
-      { type: "ul", items: ["Web: Next.js with React and TypeScript", "Mobile: React Native for shared code with the web team", "Backend: Node.js or Go, depending on workload", "Data: PostgreSQL first, specialised stores only when needed", "Infrastructure: managed cloud services with infrastructure as code"] },
+      { type: "ul", items: ["Web: React or Next.js with TypeScript", "Back end: .NET and ASP.NET Core, or Node.js and Express (MERN)", "Mobile: React Native for shared code with the web team", "Data: SQL Server or PostgreSQL first, MongoDB where documents fit better", "Cloud: Microsoft Azure, AWS or Google Cloud with infrastructure as code"] },
       { type: "h2", text: "When to break the rules" },
       { type: "p", text: "Heavy real-time processing, machine learning workloads or strict platform requirements can justify specialised tools. The key is to make that choice deliberately and document why." },
     ],

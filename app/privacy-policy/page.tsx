@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         {
           heading: "Information we collect",
           body: [
-            "When you contact us through our website, we collect the details you provide, such as your name, email address, company, budget range and project description.",
+            "When you contact us through our website or by email, we collect the details you provide, such as your name, email address, company, budget range and project description.",
             "Our hosting provider may automatically record technical information such as IP address, browser type and pages visited for security and performance purposes.",
           ],
         },
@@ -26,6 +26,12 @@ export default function PrivacyPage() {
           heading: "How we use it",
           body: [
             "We use your information to respond to enquiries, prepare proposals, deliver services and improve our website. We do not sell your personal information.",
+          ],
+        },
+        {
+          heading: "Client and patient data",
+          body: [
+            "Data we handle while delivering software or medical billing services is governed by the agreement with that client, including any confidentiality or data processing terms, and is used only to provide the agreed services.",
           ],
         },
         {

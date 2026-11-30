@@ -1,40 +1,127 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { FAQS, PROCESS, PROJECTS, SERVICES, TESTIMONIALS, type Project } from "@/lib/site";
+import {
+  AUDIENCES,
+  ENGAGEMENTS,
+  FAQS,
+  FIRST_WEEKS,
+  PROCESS,
+  SERVICES,
+  TECH,
+  WHY,
+  type FaqItem,
+} from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function Section({
+  children,
+  className = "",
+  id,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <section id={id} className={`border-t border-black/10 px-5 py-20 sm:px-8 md:px-12 md:py-32 ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+export function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2 text-[10px] uppercase tracking-widest sm:text-xs md:text-sm">
+      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ACCENT }} />
+      {children}
+    </p>
+  );
+}
 
 export function SectionHeading({
   eyebrow,
   title,
+  text,
   action,
 }: {
   eyebrow: string;
   title: string;
+  text?: string;
   action?: { label: string; href: string };
 }) {
   return (
-    <Reveal className="flex flex-col justify-between gap-6 uppercase md:flex-row md:items-end">
-      <div>
-        <p className="flex items-center gap-2 text-[10px] tracking-widest sm:text-xs md:text-sm">
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: ACCENT }} />
-          {eyebrow}
-        </p>
-        <h2 className="mt-4 max-w-3xl leading-[0.95]" style={{ fontSize: "clamp(1.75rem, 5vw, 4rem)" }}>
+    <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="max-w-3xl">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h2 className="mt-4 uppercase leading-[0.95]" style={{ fontSize: "clamp(1.75rem, 5vw, 4rem)" }}>
           {title}
         </h2>
+        {text && <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/60 md:text-lg">{text}</p>}
       </div>
-      {action && (
-        <Link
-          href={action.href}
-          className="group flex items-center gap-1 whitespace-nowrap text-sm tracking-wide md:text-base"
-          style={{ color: ACCENT }}
-        >
-          {action.label}
-          <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </Link>
-      )}
+      {action && <ArrowLink href={action.href}>{action.label}</ArrowLink>}
     </Reveal>
+  );
+}
+
+export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group flex w-fit items-center gap-1 whitespace-nowrap text-sm uppercase tracking-wide md:text-base"
+      style={{ color: ACCENT }}
+    >
+      {children}
+      <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+export function ButtonLink({
+  href,
+  children,
+  variant = "solid",
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: "solid" | "outline";
+}) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-xs uppercase tracking-widest transition-opacity hover:opacity-85 md:px-8 md:py-4 md:text-sm"
+      style={
+        variant === "solid"
+          ? { backgroundColor: ACCENT, borderColor: ACCENT, color: "#fff" }
+          : { borderColor: "#000", color: "#000" }
+      }
+    >
+      {children}
+      <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+/** Infinite scrolling strip of technologies. */
+export function TechMarquee() {
+  const items = [...TECH, ...TECH];
+  return (
+    <div className="overflow-hidden border-y border-black/10 py-6 uppercase md:py-8" aria-label="Technologies we use">
+      <div className="flex w-max animate-marquee gap-10 pr-10 hover:[animation-play-state:paused] md:gap-16 md:pr-16">
+        {items.map((t, i) => (
+          <span
+            key={`${t}-${i}`}
+            aria-hidden={i >= TECH.length}
+            className="flex items-center gap-10 whitespace-nowrap text-sm tracking-widest md:gap-16 md:text-lg"
+          >
+            {t}
+            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: ACCENT }} />
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -47,8 +134,7 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
           <Reveal key={s.slug} delay={(i % 3) * 0.08} className="bg-white">
             <Link
               href={`/services/${s.slug}`}
-              id={s.slug}
-              className="group flex h-full scroll-mt-28 flex-col p-6 transition-colors hover:bg-black/[0.02] md:p-8"
+              className="group flex h-full flex-col p-6 transition-colors hover:bg-black/[0.02] md:p-8"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -57,13 +143,7 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
                 >
                   <Icon size={20} />
                 </span>
-                <span className="flex items-center gap-2 text-xs tracking-widest text-black/40">
-                  {String(i + 1).padStart(2, "0")}
-                  <ArrowUpRight
-                    size={16}
-                    className="text-black transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </span>
+                <span className="text-xs tracking-widest text-black/40">{pad(i + 1)}</span>
               </div>
               <h3 className="mt-8 text-lg uppercase tracking-wide md:text-xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{s.summary}</p>
@@ -77,6 +157,16 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
                   ))}
                 </ul>
               )}
+              <span
+                className="mt-auto flex items-center gap-1 pt-8 text-xs uppercase tracking-widest"
+                style={{ color: ACCENT }}
+              >
+                View service
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
             </Link>
           </Reveal>
         );
@@ -85,59 +175,89 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
   );
 }
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+/** Numbered text cards (e.g. audiences, values). */
+export function NumberedCards({
+  items,
+  cols = 3,
+}: {
+  items: { title: string; text: string }[];
+  cols?: 2 | 3 | 4;
+}) {
+  const grid = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[cols];
   return (
-    <Reveal delay={(index % 2) * 0.1}>
-      <Link href={`/work/${project.slug}`} className="group block">
-        <div
-          className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br ${project.gradient}`}
-        >
-          <span
-            className="absolute inset-0 flex items-center justify-center uppercase text-white/90 transition-transform duration-700 group-hover:scale-105"
-            style={{ fontSize: "clamp(2rem, 6vw, 4.5rem)" }}
-          >
-            {project.name}
-          </span>
-          <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:rotate-45">
-            <ArrowUpRight size={18} />
-          </span>
-        </div>
-        <div className="mt-4 flex items-start justify-between gap-4 uppercase">
-          <div>
-            <h3 className="text-lg tracking-wide md:text-xl">{project.name}</h3>
-            <p className="mt-1 text-sm normal-case text-black/60">{project.summary}</p>
+    <div className={`mt-12 grid gap-6 md:mt-16 ${grid}`}>
+      {items.map((item, i) => (
+        <Reveal key={item.title} delay={(i % 4) * 0.08}>
+          <div className="flex h-full flex-col rounded-2xl border border-black/10 p-6 md:p-8">
+            <span className="text-xs tracking-widest" style={{ color: ACCENT }}>
+              {pad(i + 1)}
+            </span>
+            <h3 className="mt-6 text-lg uppercase tracking-wide md:text-xl">{item.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{item.text}</p>
           </div>
-          <p className="whitespace-nowrap text-xs tracking-widest text-black/50">
-            {project.industry} · {project.year}
-          </p>
-        </div>
-      </Link>
-    </Reveal>
-  );
-}
-
-export function WorkGrid({ limit }: { limit?: number }) {
-  const items = limit ? PROJECTS.slice(0, limit) : PROJECTS;
-  return (
-    <div className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
-      {items.map((p, i) => (
-        <ProjectCard key={p.slug} project={p} index={i} />
+        </Reveal>
       ))}
     </div>
   );
 }
 
-export function ProcessSteps() {
+/** Icon feature cards (e.g. why choose us). */
+export function FeatureCards({
+  items,
+}: {
+  items: { icon: LucideIcon; title: string; text: string }[];
+}) {
   return (
-    <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
+    <div className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-16">
+      {items.map((item, i) => {
+        const Icon = item.icon;
+        return (
+          <Reveal key={item.title} delay={(i % 2) * 0.08}>
+            <div className="h-full rounded-2xl border border-black/10 p-6 md:p-8">
+              <Icon size={24} style={{ color: ACCENT }} />
+              <h3 className="mt-6 text-lg uppercase tracking-wide md:text-xl">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{item.text}</p>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}
+
+export function AudienceCards() {
+  return <NumberedCards items={AUDIENCES} />;
+}
+
+export function WhyCards() {
+  return <FeatureCards items={WHY} />;
+}
+
+export function EngagementCards() {
+  return <NumberedCards items={ENGAGEMENTS} cols={4} />;
+}
+
+export function ProcessSteps({ detailed = false }: { detailed?: boolean }) {
+  return (
+    <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 md:mt-16">
       {PROCESS.map((step, i) => (
         <Reveal key={step.title} delay={i * 0.08}>
           <li className="border-t-2 pt-6" style={{ borderColor: i === 0 ? ACCENT : "rgba(0,0,0,0.1)" }}>
             <span className="text-xs tracking-widest" style={{ color: ACCENT }}>
-              Step {String(i + 1).padStart(2, "0")}
+              {pad(i + 1)}
             </span>
-            <h3 className="mt-3 text-xl uppercase tracking-wide">{step.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{step.text}</p>
+            <h3 className="mt-3 text-lg uppercase tracking-wide md:text-xl">{step.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-black/60">{step.text}</p>
+            {detailed && (
+              <ul className="mt-5 flex flex-col gap-2 text-sm">
+                {step.details.map((d) => (
+                  <li key={d} className="flex items-start gap-2">
+                    <Check size={14} className="mt-1 shrink-0" style={{ color: ACCENT }} />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         </Reveal>
       ))}
@@ -145,33 +265,73 @@ export function ProcessSteps() {
   );
 }
 
-export function Testimonials() {
+export function FirstTwoWeeks() {
   return (
-    <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
-      {TESTIMONIALS.map((t, i) => (
-        <Reveal key={t.role + t.company} delay={i * 0.08}>
-          <figure className="flex h-full flex-col justify-between rounded-2xl border border-black/10 p-6 md:p-8">
-            <blockquote className="text-base leading-relaxed md:text-lg">
-              <span className="mb-4 block text-4xl leading-none" style={{ color: ACCENT }}>
-                &ldquo;
+    <div className="grid gap-12 md:grid-cols-2 md:gap-20">
+      <Reveal>
+        <Eyebrow>First Two Weeks</Eyebrow>
+        <h2 className="mt-4 uppercase leading-[0.95]" style={{ fontSize: "clamp(1.75rem, 4.5vw, 3.5rem)" }}>
+          What you can expect before any build starts
+        </h2>
+        <p className="mt-6 max-w-md text-base leading-relaxed text-black/60 md:text-lg">
+          We are a new company and we publish client work only with written permission. Until then, this is the start
+          you can count on.
+        </p>
+      </Reveal>
+      <ol className="border-t border-black/10">
+        {FIRST_WEEKS.map((item, i) => (
+          <Reveal key={item} delay={i * 0.06}>
+            <li className="flex gap-6 border-b border-black/10 py-6">
+              <span className="text-xs tracking-widest" style={{ color: ACCENT }}>
+                {pad(i + 1)}
               </span>
-              {t.quote}
-            </blockquote>
-            <figcaption className="mt-8 text-xs uppercase tracking-widest text-black/50">
-              {t.role} · {t.company}
-            </figcaption>
-          </figure>
-        </Reveal>
-      ))}
+              <span className="text-base md:text-lg">{item}</span>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
     </div>
   );
 }
 
-export function Faq() {
+export function MedicalBillingBanner() {
+  return (
+    <Reveal>
+      <div
+        className="relative overflow-hidden rounded-3xl p-8 text-white md:p-16"
+        style={{ background: `linear-gradient(135deg, ${ACCENT} 0%, #2a0670 100%)` }}
+      >
+        <p className="text-[10px] uppercase tracking-widest text-white/70 sm:text-xs md:text-sm">
+          Separate Service Line · Early Access
+        </p>
+        <h2 className="mt-4 max-w-3xl uppercase leading-[0.95]" style={{ fontSize: "clamp(1.75rem, 4.5vw, 3.75rem)" }}>
+          Revenue cycle support for healthcare providers
+        </h2>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+          Alongside software development, SoftDevSol is building a dedicated medical billing and revenue cycle
+          management service for healthcare providers.
+        </p>
+        <Link
+          href="/medical-billing-rcm"
+          className="group mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-xs uppercase tracking-widest text-black md:px-8 md:py-4 md:text-sm"
+        >
+          Learn About Medical Billing
+          <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full border-[40px] border-white/10"
+        />
+      </div>
+    </Reveal>
+  );
+}
+
+export function Faq({ items = FAQS.slice(0, 5) }: { items?: FaqItem[] }) {
   return (
     <div className="mt-12 border-t border-black/10 md:mt-16">
-      {FAQS.map((f, i) => (
-        <Reveal key={f.q} delay={i * 0.05}>
+      {items.map((f, i) => (
+        <Reveal key={f.q} delay={Math.min(i, 5) * 0.04}>
           <details className="group border-b border-black/10 py-6 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base uppercase tracking-wide md:text-xl">
               {f.q}
@@ -188,13 +348,5 @@ export function Faq() {
         </Reveal>
       ))}
     </div>
-  );
-}
-
-export function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return (
-    <section className={`border-t border-black/10 px-5 py-20 sm:px-8 md:px-12 md:py-32 ${className}`}>
-      {children}
-    </section>
   );
 }
