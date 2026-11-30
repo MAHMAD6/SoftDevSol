@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -30,7 +29,6 @@ const ENGAGEMENTS = [
 export default function ServicesPage() {
   return (
     <>
-      <SiteNav />
       <main>
         <PageHeader
           eyebrow="Services"

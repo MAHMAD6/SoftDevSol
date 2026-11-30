@@ -23,6 +23,16 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+export const SECONDARY_LINKS = [
+  { label: "Insights", href: "/insights" },
+  { label: "Careers", href: "/careers" },
+];
+
+export const LEGAL_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+];
+
 // Placeholder figures: replace with real numbers before launch.
 export const STATS = [
   { value: "120", label: "Products\nShipped" },
@@ -201,3 +211,124 @@ export const PROJECTS: Project[] = [
     gradient: "from-[#10B981] via-[#14B8A6] to-[#5E0ED7]",
   },
 ];
+
+export const SERVICE_DETAILS: Record<string, { intro: string; deliverables: string[] }> = {
+  "web-development": {
+    intro:
+      "We build web applications that load fast, rank well and stay maintainable as your team and traffic grow. From marketing sites to complex SaaS platforms, every build gets typed code, automated tests and a deployment pipeline from day one.",
+    deliverables: ["Technical architecture", "Responsive front end", "Secure APIs & integrations", "CI/CD & hosting setup", "Documentation & handover"],
+  },
+  "mobile-apps": {
+    intro:
+      "We ship iOS and Android apps from a shared codebase without compromising on feel. Offline support, smooth animations and careful release management are part of every engagement.",
+    deliverables: ["Cross-platform app", "Backend & admin panel", "Analytics & crash reporting", "App Store & Play Store release", "Post-launch iteration"],
+  },
+  "cloud-devops": {
+    intro:
+      "We design cloud infrastructure that is secure, observable and cost-aware. Whether you are migrating a legacy system or scaling a fast-growing product, we automate the path from commit to production.",
+    deliverables: ["Infrastructure as code", "CI/CD pipelines", "Containerisation", "Monitoring & alerting", "Cost optimisation review"],
+  },
+  "ui-ux-design": {
+    intro:
+      "Good software starts with understanding people. We run research, map journeys and prototype quickly, then turn validated ideas into a design system your engineers can build with confidence.",
+    deliverables: ["User research & personas", "Wireframes & flows", "High-fidelity UI", "Interactive prototypes", "Design system & tokens"],
+  },
+  "ai-data": {
+    intro:
+      "We add AI where it creates real value: summarising, searching, recommending and automating. Behind it we build reliable data pipelines and dashboards so every decision is backed by numbers.",
+    deliverables: ["AI feature discovery", "LLM & RAG integrations", "Data pipelines & warehousing", "Dashboards & reporting", "Evaluation & guardrails"],
+  },
+  "qa-support": {
+    intro:
+      "Launch is the beginning. We keep your software healthy with automated test suites, security reviews, performance tuning and responsive support backed by clear SLAs.",
+    deliverables: ["Test automation", "Security & dependency audits", "Performance profiling", "Incident response", "Monthly health reports"],
+  },
+};
+
+// Placeholder testimonials: replace with real, approved client quotes before launch.
+export const TESTIMONIALS = [
+  {
+    quote:
+      "SoftDevSol felt like part of our team from week one. They shipped faster than we expected and the code quality has held up as we've grown.",
+    role: "CTO",
+    company: "Fintech startup",
+  },
+  {
+    quote:
+      "Clear communication, honest estimates and a product our users genuinely love. We've already started our second project together.",
+    role: "Head of Product",
+    company: "Healthcare provider",
+  },
+  {
+    quote:
+      "They untangled a legacy platform we'd been afraid to touch and gave us a cloud setup our own engineers now enjoy working with.",
+    role: "VP Engineering",
+    company: "Logistics company",
+  },
+];
+
+export const FAQS = [
+  {
+    q: "How much does a project cost?",
+    a: "It depends on scope. Most MVPs start in the mid five figures, while larger platforms are planned in phases. After a short discovery call we send a detailed estimate with no obligation.",
+  },
+  {
+    q: "How long does it take to build an MVP?",
+    a: "Typically 8–12 weeks from kickoff to launch, including design. We work in two-week sprints so you see working software early and often.",
+  },
+  {
+    q: "Who owns the code?",
+    a: "You do. All code, designs and documentation are transferred to you, and we work in repositories you control from day one.",
+  },
+  {
+    q: "Can you work with our existing team?",
+    a: "Yes. We regularly embed alongside in-house engineers, follow your processes and tools, and help level up the team along the way.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes. We offer flexible maintenance and support plans covering monitoring, updates, bug fixes and continued feature development.",
+  },
+];
+
+export const JOBS = [
+  {
+    slug: "senior-full-stack-engineer",
+    title: "Senior Full-Stack Engineer",
+    type: "Full-time",
+    location: "Remote",
+    summary: "Lead the build of web platforms with Next.js, TypeScript and Node.js across client projects.",
+  },
+  {
+    slug: "mobile-engineer",
+    title: "Mobile Engineer (React Native)",
+    type: "Full-time",
+    location: "Remote",
+    summary: "Ship polished iOS and Android apps and own the release process end to end.",
+  },
+  {
+    slug: "product-designer",
+    title: "Product Designer",
+    type: "Full-time",
+    location: "Hybrid",
+    summary: "Turn research into intuitive interfaces and maintain design systems for client products.",
+  },
+  {
+    slug: "devops-engineer",
+    title: "DevOps Engineer",
+    type: "Contract",
+    location: "Remote",
+    summary: "Design cloud infrastructure, CI/CD pipelines and observability for scaling products.",
+  },
+];
+
+export const PERKS = [
+  "Remote-first with flexible hours",
+  "Annual learning budget",
+  "Latest hardware of your choice",
+  "Paid time off and public holidays",
+  "Small senior teams, real ownership",
+  "Work across varied industries",
+];
+
+export const HERO_VIDEO =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260517_222138_3e3205be-3364-417b-a64a-bfe087acbec4.mp4";

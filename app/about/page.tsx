@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Gauge, Handshake, Layers, Eye } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -39,7 +38,6 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <SiteNav />
       <main>
         <PageHeader
           eyebrow="About SoftDevSol"

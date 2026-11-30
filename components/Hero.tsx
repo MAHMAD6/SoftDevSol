@@ -4,11 +4,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
-import { STATS } from "@/lib/site";
+import { HERO_VIDEO as VIDEO_URL, STATS } from "@/lib/site";
 import { ACCENT, EASE, fadeUp } from "@/lib/motion";
-
-const VIDEO_URL =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260517_222138_3e3205be-3364-417b-a64a-bfe087acbec4.mp4";
 
 const HEADING = ["Software", "Built To", "Scale"];
 

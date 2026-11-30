@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import { Section, WorkGrid } from "@/components/Sections";
@@ -12,7 +11,6 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <SiteNav />
       <main>
         <PageHeader
           eyebrow="Our Work"

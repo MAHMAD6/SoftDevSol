@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MessageSquare } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
+import { Faq, Section, SectionHeading } from "@/components/Sections";
 import { SITE } from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
 
@@ -22,7 +22,6 @@ const INFO = [
 export default function ContactPage() {
   return (
     <>
-      <SiteNav />
       <main>
         <PageHeader
           eyebrow="Contact"
@@ -66,6 +65,11 @@ export default function ContactPage() {
             <ContactForm />
           </Reveal>
         </section>
+
+        <Section>
+          <SectionHeading eyebrow="FAQ" title="Before you reach out" />
+          <Faq />
+        </Section>
       </main>
       <SiteFooter />
     </>

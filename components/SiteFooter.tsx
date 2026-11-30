@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/Reveal";
-import { NAV_LINKS, SERVICES, SITE } from "@/lib/site";
+import { LEGAL_LINKS, NAV_LINKS, SECONDARY_LINKS, SERVICES, SITE } from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
 
 export default function SiteFooter() {
@@ -31,7 +31,7 @@ export default function SiteFooter() {
         <div>
           <p className="text-black/40">Company</p>
           <ul className="mt-4 flex flex-col gap-3">
-            {NAV_LINKS.map((l) => (
+            {[...NAV_LINKS, ...SECONDARY_LINKS].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:opacity-60">
                   {l.label}
@@ -45,7 +45,7 @@ export default function SiteFooter() {
           <ul className="mt-4 flex flex-col gap-3">
             {SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className="hover:opacity-60">
+                <Link href={`/services/${s.slug}`} className="hover:opacity-60">
                   {s.title}
                 </Link>
               </li>
@@ -62,7 +62,13 @@ export default function SiteFooter() {
 
       <div className="mt-16 flex flex-col justify-between gap-2 border-t border-black/10 pt-6 text-[10px] tracking-widest text-black/50 sm:flex-row sm:text-xs">
         <p>© {new Date().getFullYear()} SoftDevSol. All rights reserved.</p>
-        <p>Designed & engineered in-house</p>
+        <div className="flex gap-6">
+          {LEGAL_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="hover:text-black">
+              {l.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </footer>
   );

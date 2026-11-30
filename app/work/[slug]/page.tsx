@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -32,18 +29,14 @@ export default function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <SiteNav />
       <main>
-        <div className="px-5 pt-8 sm:px-8 md:px-12">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest hover:opacity-60 md:text-sm"
-          >
-            <ArrowLeft size={16} /> All Work
-          </Link>
-        </div>
-
-        <PageHeader eyebrow={`${project.industry} · ${project.year}`} words={[project.name]} intro={project.summary} />
+        <PageHeader
+          eyebrow={`${project.industry} · ${project.year}`}
+          words={[project.name]}
+          intro={project.summary}
+          back={{ href: "/work", label: "All Work" }}
+        />
+        <div className="h-12 md:h-20" />
 
         <div className="px-5 sm:px-8 md:px-12">
           <Reveal>

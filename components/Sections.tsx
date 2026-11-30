@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { PROCESS, PROJECTS, SERVICES, type Project } from "@/lib/site";
+import { FAQS, PROCESS, PROJECTS, SERVICES, TESTIMONIALS, type Project } from "@/lib/site";
 import { ACCENT } from "@/lib/motion";
 
 export function SectionHeading({
@@ -45,7 +45,11 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
         const Icon = s.icon;
         return (
           <Reveal key={s.slug} delay={(i % 3) * 0.08} className="bg-white">
-            <article id={s.slug} className="flex h-full scroll-mt-28 flex-col p-6 md:p-8">
+            <Link
+              href={`/services/${s.slug}`}
+              id={s.slug}
+              className="group flex h-full scroll-mt-28 flex-col p-6 transition-colors hover:bg-black/[0.02] md:p-8"
+            >
               <div className="flex items-center justify-between">
                 <span
                   className="flex h-11 w-11 items-center justify-center rounded-full"
@@ -53,7 +57,13 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
                 >
                   <Icon size={20} />
                 </span>
-                <span className="text-xs tracking-widest text-black/40">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex items-center gap-2 text-xs tracking-widest text-black/40">
+                  {String(i + 1).padStart(2, "0")}
+                  <ArrowUpRight
+                    size={16}
+                    className="text-black transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </span>
               </div>
               <h3 className="mt-8 text-lg uppercase tracking-wide md:text-xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-black/60 md:text-base">{s.summary}</p>
@@ -67,7 +77,7 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
                   ))}
                 </ul>
               )}
-            </article>
+            </Link>
           </Reveal>
         );
       })}
@@ -132,6 +142,52 @@ export function ProcessSteps() {
         </Reveal>
       ))}
     </ol>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
+      {TESTIMONIALS.map((t, i) => (
+        <Reveal key={t.role + t.company} delay={i * 0.08}>
+          <figure className="flex h-full flex-col justify-between rounded-2xl border border-black/10 p-6 md:p-8">
+            <blockquote className="text-base leading-relaxed md:text-lg">
+              <span className="mb-4 block text-4xl leading-none" style={{ color: ACCENT }}>
+                &ldquo;
+              </span>
+              {t.quote}
+            </blockquote>
+            <figcaption className="mt-8 text-xs uppercase tracking-widest text-black/50">
+              {t.role} · {t.company}
+            </figcaption>
+          </figure>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function Faq() {
+  return (
+    <div className="mt-12 border-t border-black/10 md:mt-16">
+      {FAQS.map((f, i) => (
+        <Reveal key={f.q} delay={i * 0.05}>
+          <details className="group border-b border-black/10 py-6 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base uppercase tracking-wide md:text-xl">
+              {f.q}
+              <span
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-lg transition-transform group-open:rotate-45"
+                style={{ borderColor: ACCENT, color: ACCENT }}
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-black/60">{f.a}</p>
+          </details>
+        </Reveal>
+      ))}
+    </div>
   );
 }
 

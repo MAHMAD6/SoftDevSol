@@ -1,6 +1,14 @@
 import Hero from "@/components/Hero";
 import SiteFooter from "@/components/SiteFooter";
-import { ProcessSteps, Section, SectionHeading, ServicesGrid, WorkGrid } from "@/components/Sections";
+import {
+  Faq,
+  ProcessSteps,
+  Section,
+  SectionHeading,
+  ServicesGrid,
+  Testimonials,
+  WorkGrid,
+} from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -28,6 +36,16 @@ export default function Home() {
         <Section>
           <SectionHeading eyebrow="How We Work" title="A clear process with no surprises" />
           <ProcessSteps />
+        </Section>
+
+        <Section>
+          <SectionHeading eyebrow="Client Voices" title="What our partners say" />
+          <Testimonials />
+        </Section>
+
+        <Section>
+          <SectionHeading eyebrow="FAQ" title="Questions, answered" action={{ label: "Ask Us Anything", href: "/contact" }} />
+          <Faq />
         </Section>
       </main>
       <SiteFooter />

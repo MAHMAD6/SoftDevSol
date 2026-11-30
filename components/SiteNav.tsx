@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { NAV_LINKS } from "@/lib/site";
+import { NAV_LINKS, SECONDARY_LINKS } from "@/lib/site";
 import { ACCENT, EASE, fadeDown } from "@/lib/motion";
 
 export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
@@ -122,6 +122,20 @@ export default function SiteNav({ overlay = false }: { overlay?: boolean }) {
                     {link.label}
                   </Link>
                 </motion.li>
+              ))}
+            </ul>
+
+            <ul className="mt-10 flex gap-6">
+              {SECONDARY_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="text-sm uppercase tracking-widest text-black/60 hover:text-black"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
             </ul>
 

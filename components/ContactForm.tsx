@@ -70,7 +70,16 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-10" noValidate={false}>
+    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+      {/* Honeypot field for bots; hidden from people and assistive tech */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       <div className="grid gap-10 sm:grid-cols-2">
         <label className="flex flex-col gap-1">
           <span className={label}>Name *</span>
